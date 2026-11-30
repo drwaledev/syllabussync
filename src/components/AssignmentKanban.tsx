@@ -34,11 +34,11 @@ export const AssignmentKanban: React.FC<AssignmentKanbanProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#E5E5EA] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+    <div className="bg-white border border-[#E5E5EA] rounded-3xl p-4 sm:p-7 shadow-xs space-y-5 sm:space-y-6">
       {/* Header & Filter Controls */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#F2F2F7] pb-5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 border-b border-[#F2F2F7] pb-4 sm:pb-5">
         <div>
-          <h2 className="text-lg font-bold text-[#1D1D1F] tracking-tight flex items-center gap-2">
+          <h2 className="text-base sm:text-lg font-bold text-[#1D1D1F] tracking-tight flex items-center gap-2">
             Assignments & Deadlines
           </h2>
           <p className="text-xs text-[#86868B]">
@@ -46,8 +46,8 @@ export const AssignmentKanban: React.FC<AssignmentKanbanProps> = ({
           </p>
         </div>
 
-        {/* Filter Badges in simple English */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        {/* Filter Badges in simple English - Horizontally scrollable on mobile */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full scrollbar-none flex-nowrap sm:flex-wrap">
           {[
             { id: 'all', label: 'All Items' },
             { id: 'pending', label: 'To Do' },
@@ -60,7 +60,7 @@ export const AssignmentKanban: React.FC<AssignmentKanbanProps> = ({
               key={f.id}
               type="button"
               onClick={() => setFilterType(f.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 filterType === f.id
                   ? 'bg-[#1D1D1F] text-white shadow-xs'
                   : 'bg-[#F5F5F7] text-[#86868B] hover:text-[#1D1D1F]'
@@ -73,11 +73,11 @@ export const AssignmentKanban: React.FC<AssignmentKanbanProps> = ({
       </div>
 
       {/* Grid of Deliverables */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5">
         {filtered.map((item) => (
           <div
             key={item.id}
-            className={`p-4 rounded-2xl border transition-all flex flex-col justify-between space-y-3 ${
+            className={`p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col justify-between space-y-3 ${
               item.completed 
                 ? 'bg-[#F5F5F7]/70 border-[#E5E5EA] opacity-60' 
                 : 'bg-white border-[#E5E5EA] hover:border-[#0071E3]/40 shadow-xs'
