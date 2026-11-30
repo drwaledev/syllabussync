@@ -69,84 +69,91 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
 }) => {
   const [inputText, setInputText] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analysisProgress, setAnalysisProgress] = useState(0);
   const [parseStatus, setParseStatus] = useState<string>('');
-  const [isDone, setIsDone] = useState(false);
-  const [parsedResult, setParsedResult] = useState<{ course: Course; assignments: Assignment[] } | null>(null);
-  const [duplicateWarning, setDuplicateWarning] = useState<DuplicateDetectionResult | null>(null);
+  const [analysisProgress, setAnalysisProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [duplicateWarning, setDuplicateWarning] = useState<DuplicateDetectionResult | null>(null);
+  const [parsedResult, setParsedResult] = useState<{ course: Course; assignments: Assignment[] } | null>(null);
+  const [isDone, setIsDone] = useState(false);
 
-  const handleSelectSample = (sampleText: string) => {
-    setInputText(sampleText);
-    setParsedResult(null);
-    setDuplicateWarning(null);
-    setIsDone(false);
+  const handleSelectSample = (text: string) => {
+    setInputText(text);
     setError(null);
+    setDuplicateWarning(null);
+    setParsedResult(null);
+    setIsDone(false);
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setError(null);
-    setIsDone(false);
-    setDuplicateWarning(null);
+    if (file.type === 'application/pdf') {
+      setError('PDF files contain binary layout formatting. Please open your PDF, select all text (Ctrl+A / Cmd+A), and paste it directly into the box below.');
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       const content = event.target?.result as string;
       setInputText(content);
+      setError(null);
+      setDuplicateWarning(null);
+      setParsedResult(null);
+      setIsDone(false);
     };
     reader.onerror = () => {
-      setError('Could not read file. Please copy and paste the text instead.');
+      setError('Could not read the uploaded text file. Please copy and paste the text manually.');
     };
     reader.readAsText(file);
   };
 
   const handleRunAIParse = async () => {
     if (!inputText.trim()) {
-      setError('Please paste your syllabus text, upload a file, or click a sample course above.');
+      setError('Please paste or upload syllabus text to extract assignments.');
       return;
     }
 
     setIsAnalyzing(true);
-    setIsDone(false);
-    setDuplicateWarning(null);
     setError(null);
-    setAnalysisProgress(20);
-    setParseStatus('Reading syllabus text...');
+    setDuplicateWarning(null);
+    setParsedResult(null);
+    setIsDone(false);
+    setAnalysisProgress(15);
+    setParseStatus('Reading syllabus text & course metadata...');
 
     try {
-      const timer1 = setTimeout(() => {
-        setAnalysisProgress(55);
-        setParseStatus('Finding course name, professor, and grade breakdown...');
-      }, 600);
+      setTimeout(() => {
+        setAnalysisProgress(45);
+        setParseStatus('Extracting assignment deadlines, exam dates & grade weights...');
+      }, 500);
 
-      const timer2 = setTimeout(() => {
-        setAnalysisProgress(85);
-        setParseStatus('Extracting exam dates and homework deadlines...');
-      }, 1200);
+      setTimeout(() => {
+        setAnalysisProgress(75);
+        setParseStatus('Checking course duplication against enrolled courses...');
+      }, 1000);
 
       const result = await gemini.extractSyllabus(inputText);
-      clearTimeout(timer1);
-      clearTimeout(timer2);
 
-      setAnalysisProgress(100);
-      setParsedResult(result);
-      setIsDone(true);
-      setParseStatus('Extraction complete! Checking for schedule duplicates...');
+      setAnalysisProgress(90);
+      setParseStatus('Formatting semester schedule...');
 
-      // Run duplicate detection against existing courses
+      // Run Duplication Detection
       const dupCheck = detectDuplicateCourse(
-        result.course,
-        result.assignments,
-        existingCourses,
+        result.course, 
+        result.assignments, 
+        existingCourses, 
         existingAssignments
       );
+
+      setParsedResult(result);
+      setAnalysisProgress(100);
+      setIsDone(true);
 
       if (dupCheck.isDuplicate) {
         setDuplicateWarning(dupCheck);
       }
-    } catch (err: unknown) {
+    } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to extract syllabus data.';
       setError(message);
     } finally {
@@ -164,13 +171,13 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
   return (
     <div className="bg-white rounded-3xl border border-[#E5E5EA] shadow-2xl overflow-hidden max-w-3xl w-full mx-auto">
       {/* Header */}
-      <div className="p-6 border-b border-[#E5E5EA] bg-[#FBFBFD] flex items-center justify-between">
+      <div className="p-4 sm:p-6 border-b border-[#E5E5EA] bg-[#FBFBFD] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-2xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center font-bold shrink-0">
             <Sparkles className="w-5 h-5 text-[#0071E3]" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-[#1D1D1F]">
+            <h2 className="text-base sm:text-lg font-bold text-[#1D1D1F]">
               Add a Course (Upload Syllabus)
             </h2>
             <p className="text-xs text-[#86868B]">
@@ -188,7 +195,7 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
         )}
       </div>
 
-      <div className="p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
         {/* Sample Real Courses */}
         <div>
           <label className="text-[11px] font-semibold text-[#86868B] uppercase tracking-wider block mb-2">
@@ -246,16 +253,16 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
               setIsDone(false);
             }}
             placeholder="Paste your course syllabus here (course info, homework schedule, midterm and final dates, grade breakdown)..."
-            rows={6}
+            rows={5}
             className="w-full text-xs font-mono p-3.5 rounded-2xl border border-[#E5E5EA] bg-[#FBFBFD] focus:bg-white focus:border-[#0071E3] focus:outline-hidden transition-all resize-y leading-relaxed"
           />
         </div>
 
         {/* Action Button & Live Progress */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="text-xs text-[#86868B] flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#FF9500]" />
+              <Sparkles className="w-4 h-4 text-[#FF9500] shrink-0" />
               <span>Duplicate detection active • Prevents double-counting your exams</span>
             </div>
 
@@ -263,7 +270,7 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
               type="button"
               onClick={handleRunAIParse}
               disabled={isAnalyzing || !inputText.trim()}
-              className="px-5 py-2.5 rounded-xl bg-[#0071E3] text-white text-xs font-semibold flex items-center gap-2 hover:bg-[#0077ED] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#0071E3] text-white text-xs font-semibold flex items-center justify-center gap-2 hover:bg-[#0077ED] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs cursor-pointer w-full sm:w-auto"
             >
               {isAnalyzing ? (
                 <>
@@ -300,9 +307,9 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
 
           {/* Extraction DONE Alert */}
           {isDone && !error && !duplicateWarning && (
-            <div className="p-4 bg-[#30D158]/10 border border-[#30D158]/30 rounded-2xl flex items-center justify-between gap-3 text-xs text-[#1D1D1F] animate-fade-in">
+            <div className="p-3.5 sm:p-4 bg-[#30D158]/10 border border-[#30D158]/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#1D1D1F] animate-fade-in">
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-[#30D158] text-white flex items-center justify-center font-bold">
+                <div className="w-6 h-6 rounded-full bg-[#30D158] text-white flex items-center justify-center font-bold shrink-0">
                   <Check className="w-4 h-4" />
                 </div>
                 <div>
@@ -314,7 +321,7 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
                   </div>
                 </div>
               </div>
-              <span className="text-[10px] uppercase font-bold text-[#30D158] bg-white px-2.5 py-1 rounded-full border border-[#30D158]/30">
+              <span className="text-[10px] uppercase font-bold text-[#30D158] bg-white px-2.5 py-1 rounded-full border border-[#30D158]/30 self-start sm:self-auto">
                 Ready to Save
               </span>
             </div>
@@ -340,43 +347,56 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-1">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => handleConfirmImport(true)}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-bold transition-colors cursor-pointer text-center"
                 >
                   Update Existing Course Schedule Instead
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDuplicateWarning(null);
+                    setParsedResult(null);
+                    setIsDone(false);
+                  }}
+                  className="px-3.5 py-2 rounded-xl border border-[#D97706]/30 text-[#92400E] text-xs font-semibold hover:bg-white transition-colors cursor-pointer text-center"
+                >
+                  Cancel
                 </button>
               </div>
             </div>
           )}
 
+          {/* Error Message */}
           {error && (
-            <div className="p-3 bg-[#FF3B30]/5 border border-[#FF3B30]/20 rounded-2xl text-xs text-[#FF3B30] flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{error}</span>
+            <div className="p-4 bg-[#FFF1F2] border border-[#FECDD3] rounded-2xl text-xs text-[#E11D48] flex items-start gap-2.5 animate-fade-in">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <div className="leading-relaxed">{error}</div>
             </div>
           )}
         </div>
 
         {/* Parsed Result Preview */}
         {parsedResult && !duplicateWarning && (
-          <div className="border border-[#E5E5EA] bg-[#FBFBFD] rounded-2xl p-5 space-y-4">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
+          <div className="p-4 sm:p-5 rounded-2xl border border-[#0071E3]/20 bg-[#0071E3]/5 space-y-4 animate-fade-in">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-[#30D158]" />
                 <div>
-                  <h4 className="text-sm font-bold text-[#1D1D1F]">
-                    {parsedResult.course.code}: {parsedResult.course.name}
-                  </h4>
+                  <h3 className="text-sm font-bold text-[#1D1D1F]">
+                    {parsedResult.course.name} ({parsedResult.course.code})
+                  </h3>
                   <p className="text-xs text-[#86868B]">
-                    Professor: {parsedResult.course.professor} • {parsedResult.course.creditHours} Credits • {parsedResult.assignments.length} Deliverables Found
+                    {parsedResult.course.professor} • {parsedResult.course.creditHours} Credits
                   </p>
                 </div>
               </div>
+
               <span
-                className="px-2.5 py-1 text-[11px] font-bold rounded-full text-white"
+                className="text-xs font-bold px-2.5 py-1 rounded-lg text-white"
                 style={{ backgroundColor: parsedResult.course.color }}
               >
                 {parsedResult.course.code}
@@ -414,7 +434,7 @@ export const SyllabusUploader: React.FC<SyllabusUploaderProps> = ({
               <button
                 type="button"
                 onClick={() => handleConfirmImport(false)}
-                className="px-6 py-3 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
               >
                 <span>Add Course to Schedule</span>
                 <ArrowRight className="w-4 h-4" />
