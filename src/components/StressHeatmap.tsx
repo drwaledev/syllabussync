@@ -30,45 +30,45 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
     switch (level) {
       case 'severe':
         return (
-          <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#E11D48] text-white flex items-center gap-1.5 shadow-2xs">
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full bg-[#E11D48] text-white flex items-center gap-1.5 shadow-2xs">
             <Flame className="w-3.5 h-3.5" />
-            Heavy Crunch Week (High Overlap)
+            Heavy Crunch (High Overlap)
           </span>
         );
       case 'high':
         return (
-          <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D97706] text-white flex items-center gap-1.5 shadow-2xs">
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full bg-[#D97706] text-white flex items-center gap-1.5 shadow-2xs">
             <AlertTriangle className="w-3.5 h-3.5" />
-            Demanding Week (Major Milestones)
+            Demanding (Major Milestones)
           </span>
         );
       case 'moderate':
         return (
-          <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0071E3] text-white flex items-center gap-1.5 shadow-2xs">
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full bg-[#0071E3] text-white flex items-center gap-1.5 shadow-2xs">
             <Zap className="w-3.5 h-3.5" />
-            Moderate Load Week
+            Moderate Load
           </span>
         );
       default:
         return (
-          <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#059669] text-white flex items-center gap-1.5 shadow-2xs">
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full bg-[#059669] text-white flex items-center gap-1.5 shadow-2xs">
             <CheckCircle className="w-3.5 h-3.5" />
-            Light & Balanced Week
+            Light & Balanced
           </span>
         );
     }
   };
 
   return (
-    <div className="bg-white border border-[#E5E5EA] rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+    <div className="bg-white border border-[#E5E5EA] rounded-3xl p-4 sm:p-7 shadow-xs space-y-5 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#F2F2F7] pb-5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 border-b border-[#F2F2F7] pb-4 sm:pb-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#FFF1F2] border border-[#FFE4E6] flex items-center justify-center text-[#E11D48]">
+          <div className="w-10 h-10 rounded-2xl bg-[#FFF1F2] border border-[#FFE4E6] flex items-center justify-center text-[#E11D48] shrink-0">
             <Zap className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-[#1D1D1F] tracking-tight">
+            <h2 className="text-base sm:text-lg font-bold text-[#1D1D1F] tracking-tight">
               Workload & Exam Stress Radar
             </h2>
             <p className="text-xs text-[#86868B]">
@@ -85,7 +85,7 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
               const peak = alerts.find(a => a.level === 'severe');
               if (peak) onSelectWeek(peak.weekNumber);
             }}
-            className="px-3 py-1.5 rounded-xl bg-[#FFF1F2] border border-[#FFE4E6] text-[#E11D48] text-xs font-bold flex items-center gap-1.5 hover:bg-[#FFE4E6] transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-3 py-1.5 rounded-xl bg-[#FFF1F2] border border-[#FFE4E6] text-[#E11D48] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#FFE4E6] transition-colors cursor-pointer"
           >
             <Flame className="w-3.5 h-3.5" />
             <span>Jump to Peak Crunch (Week {alerts.find(a => a.level === 'severe')?.weekNumber})</span>
@@ -116,7 +116,7 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
                 key={wk.weekNumber}
                 type="button"
                 onClick={() => onSelectWeek(wk.weekNumber)}
-                className={`py-2 px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer flex flex-col items-center min-w-[62px] border ${
+                className={`py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-2xl text-xs font-bold transition-all cursor-pointer flex flex-col items-center min-w-[50px] sm:min-w-[62px] border ${
                   isSelected 
                     ? 'bg-[#1D1D1F] text-white border-[#1D1D1F] shadow-sm' 
                     : isSevere
@@ -143,17 +143,17 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
         </div>
       </div>
 
-      {/* Main Weekly Content Card (NEVER EMPTY) */}
-      <div className={`p-6 sm:p-7 rounded-3xl border transition-all ${
+      {/* Main Weekly Content Card */}
+      <div className={`p-4 sm:p-7 rounded-3xl border transition-all ${
         currentAlert.level === 'severe' 
           ? 'bg-[#FFF1F2]/50 border-[#FECDD3]' 
           : currentAlert.level === 'high'
           ? 'bg-[#FFFBEB]/50 border-[#FDE68A]'
           : 'bg-[#FBFBFD] border-[#E5E5EA]'
       }`}>
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-3.5 flex-1">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {getStatusBadge(currentAlert.level)}
               <span className="text-xs font-semibold text-[#86868B] flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
@@ -166,7 +166,7 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
               <div className="text-[11px] font-bold text-[#86868B] uppercase tracking-wider mb-1">
                 What to Expect This Week:
               </div>
-              <h3 className="text-base font-bold text-[#1D1D1F] leading-snug">
+              <h3 className="text-sm sm:text-base font-bold text-[#1D1D1F] leading-snug">
                 {currentAlert.reason}
               </h3>
             </div>
@@ -210,11 +210,11 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
           </div>
 
           {/* Stress Level & Hours Gauge */}
-          <div className="bg-white border border-[#E5E5EA] p-6 rounded-3xl flex flex-col items-center justify-center min-w-[190px] shadow-xs space-y-2">
+          <div className="bg-white border border-[#E5E5EA] p-4 sm:p-6 rounded-3xl flex flex-col items-center justify-center w-full lg:w-auto lg:min-w-[190px] shadow-xs space-y-2">
             <div className="text-xs font-bold text-[#86868B] uppercase tracking-wider">
               Stress Score
             </div>
-            <div className={`text-4xl font-black tracking-tight ${
+            <div className={`text-3xl sm:text-4xl font-black tracking-tight ${
               currentAlert.stressScore >= 80 
                 ? 'text-[#E11D48]' 
                 : currentAlert.stressScore >= 50
@@ -229,10 +229,10 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
               <div 
                 className={`h-full rounded-full transition-all duration-700 ${
                   currentAlert.stressScore >= 80 
-                    ? 'bg-[#E11D48]' 
-                    : currentAlert.stressScore >= 50
-                    ? 'bg-[#D97706]'
-                    : 'bg-[#059669]'
+                ? 'bg-[#E11D48]' 
+                : currentAlert.stressScore >= 50
+                ? 'bg-[#D97706]'
+                : 'bg-[#059669]'
                 }`}
                 style={{ width: `${currentAlert.stressScore}%` }}
               />
@@ -246,8 +246,8 @@ export const StressHeatmap: React.FC<StressHeatmapProps> = ({
         </div>
 
         {/* AI Mitigation Advice Card */}
-        <div className="mt-5 pt-4 border-t border-black/5 bg-white/70 p-4.5 rounded-2xl border border-black/5 flex items-start gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0">
+        <div className="mt-5 pt-4 border-t border-black/5 bg-white/70 p-3.5 sm:p-4.5 rounded-2xl border border-black/5 flex items-start gap-3">
+          <div className="w-8 h-8 rounded-xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0 mt-0.5">
             <Sparkles className="w-4 h-4 text-[#0071E3]" />
           </div>
           <div>
