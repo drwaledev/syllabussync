@@ -1,0 +1,35 @@
+STANFORD UNIVERSITY
+School of Engineering | Department of Computer Science
+CS 229: Machine Learning (Autumn / Spring)
+Instructors: Prof. Andrew Ng, Dr. Anand Avati
+Course Units: 4.0 Units
+Prerequisites: Math 51, CS 106B/X, and CS 109 or equivalents.
+
+COURSE OVERVIEW:
+This course provides a broad introduction to machine learning and statistical pattern recognition. Topics include:
+- Supervised learning: generative/discriminative learning, parametric/non-parametric algorithms, neural networks, SVMs
+- Unsupervised learning: clustering, dimensionality reduction, kernel PCA, EM algorithm
+- Deep learning architectures and modern representation learning
+- Reinforcement learning and control theory
+
+GRADING CRITERIA & PERCENTAGES:
+- Problem Set 1: Supervised Learning & Generalized Linear Models (10%) - Due Week 3
+- Problem Set 2: Support Vector Machines & Kernels (10%) - Due Week 6
+- Midterm Examination: In-Class Comprehensive Theory Exam (15%) - Week 8
+- Problem Set 3: Deep Learning & Representation Architectures (10%) - Due Week 10
+- Problem Set 4: Unsupervised Learning & PCA/RL (10%) - Due Week 12
+- Term Research Capstone Project (40% total):
+  * Project Proposal (5%) - Week 4
+  * Project Milestone Report (10%) - Week 9
+  * Final Research Paper & Poster Session (25%) - Week 14
+- Class Participation & Discussion (5%)
+
+DELIVERABLE SCHEDULE:
+- Week 3 (Oct 16, 2026): Problem Set 1 Due Friday at 11:59 PM. Est. load: 18-22 hours.
+- Week 4 (Oct 23, 2026): Capstone Project Proposal (3 pages) Due Friday at 11:59 PM.
+- Week 6 (Nov 6, 2026): Problem Set 2 Due Friday at 11:59 PM. Est. load: 20 hours.
+- Week 8 (Nov 17, 2026): Midterm Examination (80 minutes). Closed book, one double-sided cheat sheet permitted.
+- Week 9 (Nov 20, 2026): Capstone Milestone Progress Report Due.
+- Week 10 (Dec 4, 2026): Problem Set 3 (PyTorch Deep Learning) Due Friday at 11:59 PM. Est. load: 24 hours.
+- Week 12 (Dec 11, 2026): Problem Set 4 Due Friday at 11:59 PM.
+- Week 14 (Dec 18, 2026): Final Project Manuscript & Video Presentation Due.

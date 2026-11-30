@@ -1,0 +1,33 @@
+HARVARD UNIVERSITY
+Faculty of Arts and Sciences | Division of Continuing Education
+CS50: Introduction to Computer Science (Fall / Spring)
+Instructor: Prof. David J. Malan | Room: Sanders Theatre
+Credits: 4.0
+
+COURSE OBJECTIVES:
+Introduction to the intellectual enterprises of computer science and the art of programming. Covers computational thinking, algorithms, data structures, resource management, security, software engineering, and web development. Languages include C, Python, SQL, HTML, CSS, and JavaScript.
+
+GRADING & EVALUATION BREAKDOWN:
+- Problem Sets (9 Problem Sets total): 50%
+  * Problem Set 0: Scratch Interactive Game (5%)
+  * Problem Set 1: C Programming & Mario/Cash (5%)
+  * Problem Set 2: Arrays & Cryptography (5%)
+  * Problem Set 3: Algorithmic Sorting & Elections (5%)
+  * Problem Set 4: Memory & Forensics/Filter (5%)
+  * Problem Set 5: Data Structures & Speller Spell-Checker (5%)
+  * Problem Set 6: Python Refactoring (5%)
+  * Problem Set 7: SQL Databases & Fiftyville Mystery (5%)
+  * Problem Set 8: HTML, CSS & JavaScript Homepage (5%)
+  * Problem Set 9: Flask & Finance Web App (5%)
+- Mid-Term Examination: In-Class Coding & Conceptual Analysis (20%) - Week 8
+- Final Capstone Software Engineering Project (25%) - Week 14
+- Labs & Weekly Quizzes (5%)
+
+MILESTONE SCHEDULE:
+- Week 3 (Sept 18): Problem Set 1 (C Programming Basics) Due 11:59 PM
+- Week 5 (Oct 2): Problem Set 3 (Runoff / Tideman Voting Algorithms) Due 11:59 PM
+- Week 7 (Oct 16): Problem Set 4 (Memory Forensics: Recovering JPEGs) Due 11:59 PM
+- Week 8 (Oct 23): CS50 Midterm Examination (90 minutes in Sanders Theatre)
+- Week 10 (Nov 6): Problem Set 5 (Tries & Hash Tables in C) Due 11:59 PM
+- Week 12 (Nov 20): Problem Set 9 (CS50 Finance Full-Stack App) Due 11:59 PM
+- Week 14 (Dec 4): Final Project Video Demonstration & Code Review Due 11:59 PM

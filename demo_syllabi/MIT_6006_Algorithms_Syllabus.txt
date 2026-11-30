@@ -1,0 +1,25 @@
+MASSACHUSETTS INSTITUTE OF TECHNOLOGY
+Department of Electrical Engineering and Computer Science
+6.006: Introduction to Algorithms (Spring 2027)
+Instructors: Prof. Erik Demaine, Prof. Srini Devadas
+Course Units: 12 Units (4-0-8)
+
+COURSE DESCRIPTION:
+Mathematical foundations of algorithms and data structures. Techniques for design and analysis of efficient algorithms: asymptotic analysis, divide and conquer, dynamic programming, and greedy algorithms. Graph traversal, shortest paths, minimum spanning trees, and network flow.
+
+GRADING POLICY:
+- Problem Sets (Theory & Python Implementations): 30%
+- Midterm Quiz 1 (Data Structures, Sorting, Binary Search Trees): 15%
+- Midterm Quiz 2 (Shortest Paths, Dijkstra, Bellman-Ford, DAGs): 15%
+- Final Comprehensive Examination: 30%
+- Recitation Attendance and Active Problem Solving: 10%
+
+SCHEDULE & ASSIGNMENTS:
+- Week 2 (Feb 12, 2027): Problem Set 1 (Peak Finding & Asymptotic Notation) - Due Friday 11:59 PM (12 hours)
+- Week 4 (Feb 26, 2027): Problem Set 2 (AVL Trees, Priority Queues & Heaps) - Due Friday 11:59 PM (15 hours)
+- Week 6 (March 12, 2027): Midterm Quiz 1 - In-person 80-minute exam (Room 26-100)
+- Week 8 (March 26, 2027): Problem Set 3 (Hashing, Graph Traversals & BFS/DFS) - Due Friday 11:59 PM (16 hours)
+- Week 11 (April 16, 2027): Problem Set 4 (Dynamic Programming: Seam Carving & Knapsack) - Due Friday 11:59 PM (18 hours)
+- Week 12 (April 23, 2027): Midterm Quiz 2 - In-person 80-minute exam
+- Week 14 (May 7, 2027): Problem Set 5 (Bellman-Ford & Johnson's All-Pairs Algorithm) - Due Friday 11:59 PM (14 hours)
+- Week 15 (May 18, 2027): Final Examination (3-hour comprehensive exam)
