@@ -439,25 +439,25 @@ export function App() {
 
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-[#E5E5EA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Navigation back to Landing */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => {
                 if (!currentUser) setView('landing');
               }}
-              className="flex items-center gap-2.5 text-left group cursor-pointer"
+              className="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#0071E3] text-white flex items-center justify-center shadow-xs">
-                <GraduationCap className="w-5 h-5" />
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0071E3] text-white flex items-center justify-center shadow-xs shrink-0">
+                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-base tracking-tight text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="font-bold text-sm sm:text-base tracking-tight text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
                     SyllabusSync
                   </span>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#0071E3]/10 text-[#0071E3]">
+                  <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#0071E3]/10 text-[#0071E3]">
                     Personal Planner
                   </span>
                 </div>
@@ -469,15 +469,15 @@ export function App() {
           </div>
 
           {/* User Account & Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {currentUser ? (
-              <div className="flex items-center gap-2.5 bg-[#F5F5F7] p-1.5 pr-3 rounded-full border border-[#E5E5EA]">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 bg-[#F5F5F7] p-1 sm:p-1.5 sm:pr-3 rounded-full border border-[#E5E5EA]">
                 <img
                   src={currentUser.avatarUrl}
                   alt={currentUser.name}
-                  className="w-7 h-7 rounded-full object-cover border border-[#E5E5EA]"
+                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-full object-cover border border-[#E5E5EA]"
                 />
-                <div className="text-left hidden sm:block">
+                <div className="text-left hidden md:block">
                   <div className="text-xs font-bold text-[#1D1D1F] leading-tight">
                     {currentUser.name}
                   </div>
@@ -498,9 +498,9 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="px-3 py-1.5 rounded-xl border border-[#E5E5EA] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-2xs"
+                className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#E5E5EA] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-xs font-bold flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer shadow-2xs"
               >
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
                   <path
                     fill="#4285F4"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -518,33 +518,36 @@ export function App() {
                     d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                   />
                 </svg>
-                <span>Save with Google</span>
+                <span className="hidden sm:inline">Save with Google</span>
+                <span className="sm:hidden">Sign In</span>
               </button>
             )}
 
             <button
               type="button"
               onClick={() => setIsUploaderOpen(true)}
-              className="px-4 py-2 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer shrink-0"
             >
               <PlusCircle className="w-4 h-4" />
-              <span>Add Course</span>
+              <span className="hidden sm:inline">Add Course</span>
+              <span className="sm:hidden">Add</span>
             </button>
           </div>
         </div>
 
         {/* Simplified English Navigation Tabs - Always visible */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 border-t border-[#E5E5EA]/50 overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center gap-1 border-t border-[#E5E5EA]/50 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setActiveTab('radar')}
-            className={`flex items-center gap-2 py-3 px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'radar'
                 ? 'border-[#0071E3] text-[#0071E3]'
                 : 'border-transparent text-[#86868B] hover:text-[#1D1D1F]'
             }`}
           >
             <Flame className="w-4 h-4" />
-            <span>Weekly Schedule & Stress</span>
+            <span className="hidden sm:inline">Weekly Schedule & Stress</span>
+            <span className="sm:hidden">Weekly Radar</span>
             {severeWeeksCount > 0 && (
               <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-[#FF3B30] text-white">
                 {severeWeeksCount} Peak
@@ -554,14 +557,15 @@ export function App() {
 
           <button
             onClick={() => setActiveTab('kanban')}
-            className={`flex items-center gap-2 py-3 px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'kanban'
                 ? 'border-[#0071E3] text-[#0071E3]'
                 : 'border-transparent text-[#86868B] hover:text-[#1D1D1F]'
             }`}
           >
             <CheckSquare className="w-4 h-4" />
-            <span>Assignments & Deadlines</span>
+            <span className="hidden sm:inline">Assignments & Deadlines</span>
+            <span className="sm:hidden">Deadlines</span>
             <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-black/5 text-[#86868B]">
               {completedCount}/{assignments.length}
             </span>
@@ -569,14 +573,15 @@ export function App() {
 
           <button
             onClick={() => setActiveTab('socratic')}
-            className={`flex items-center gap-2 py-3 px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'socratic'
                 ? 'border-[#0071E3] text-[#0071E3]'
                 : 'border-transparent text-[#86868B] hover:text-[#1D1D1F]'
             }`}
           >
             <Bot className="w-4 h-4" />
-            <span>AI Study Coach</span>
+            <span className="hidden sm:inline">AI Study Coach</span>
+            <span className="sm:hidden">AI Coach</span>
             <span className="text-[10px] uppercase font-bold px-1.5 py-0.2 rounded-full bg-[#AF52DE]/10 text-[#AF52DE]">
               Practice
             </span>
@@ -584,20 +589,21 @@ export function App() {
 
           <button
             onClick={() => setActiveTab('courses')}
-            className={`flex items-center gap-2 py-3 px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-2.5 sm:px-3.5 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'courses'
                 ? 'border-[#0071E3] text-[#0071E3]'
                 : 'border-transparent text-[#86868B] hover:text-[#1D1D1F]'
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            <span>My Courses ({courses.length})</span>
+            <span className="hidden sm:inline">My Courses ({courses.length})</span>
+            <span className="sm:hidden">Courses ({courses.length})</span>
           </button>
         </div>
       </header>
 
       {/* Main Content Body */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 w-full space-y-4 sm:space-y-6">
         {/* Clean Slate Onboarding State when user has NO courses */}
         {courses.length === 0 && (
           <div className="bg-[#0071E3]/5 border border-[#0071E3]/20 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 animate-fade-in">
@@ -634,105 +640,105 @@ export function App() {
         )}
 
         {/* Semester Snapshot Cards */}
-        <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
-                <div className="flex items-center justify-between text-[#86868B] mb-1">
-                  <span className="text-xs font-semibold">Courses Added</span>
-                  <BookOpen className="w-4 h-4" />
-                </div>
-                <div className="text-2xl font-black text-[#1D1D1F]">{courses.length}</div>
-                <p className="text-[11px] text-[#86868B] mt-0.5 font-medium">
-                  {courses.reduce((acc, c) => acc + c.creditHours, 0)} Total Credits
+        <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
+            <div className="flex items-center justify-between text-[#86868B] mb-1">
+              <span className="text-[11px] sm:text-xs font-semibold">Courses Added</span>
+              <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            </div>
+            <div className="text-xl sm:text-2xl font-black text-[#1D1D1F]">{courses.length}</div>
+            <p className="text-[10px] sm:text-[11px] text-[#86868B] mt-0.5 font-medium">
+              {courses.reduce((acc, c) => acc + c.creditHours, 0)} Total Credits
+            </p>
+          </div>
+
+          <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
+            <div className="flex items-center justify-between text-[#86868B] mb-1">
+              <span className="text-[11px] sm:text-xs font-semibold">Assignments Due</span>
+              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            </div>
+            <div className="text-xl sm:text-2xl font-black text-[#1D1D1F]">{assignments.length}</div>
+            <p className="text-[10px] sm:text-[11px] text-[#30D158] font-bold mt-0.5 truncate">
+              {completedCount} Completed ({Math.round((completedCount / (assignments.length || 1)) * 100)}%)
+            </p>
+          </div>
+
+          <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
+            <div className="flex items-center justify-between text-[#86868B] mb-1">
+              <span className="text-[11px] sm:text-xs font-semibold">Peak Crunch Weeks</span>
+              <ShieldAlert className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF3B30]" />
+            </div>
+            <div className="text-xl sm:text-2xl font-black text-[#FF3B30]">{severeWeeksCount}</div>
+            <p className="text-[10px] sm:text-[11px] text-[#86868B] mt-0.5 font-medium">
+              Week {allWeeklyAlerts.find(a => a.level === 'severe')?.weekNumber || 14} Peak
+            </p>
+          </div>
+
+          <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
+            <div className="flex items-center justify-between text-[#86868B] mb-1">
+              <span className="text-[11px] sm:text-xs font-semibold">Total Study Hours</span>
+              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            </div>
+            <div className="text-xl sm:text-2xl font-black text-[#1D1D1F]">{totalLoadHours}h</div>
+            <p className="text-[10px] sm:text-[11px] text-[#86868B] mt-0.5 font-medium">
+              ~{Math.round(totalLoadHours / 16)}h / study week
+            </p>
+          </div>
+        </section>
+
+        {/* Tab 1: Stress Radar (Dynamic 16 Weeks) */}
+        {activeTab === 'radar' && (
+          <div className="space-y-6">
+            <StressHeatmap
+              alerts={allWeeklyAlerts}
+              selectedWeek={selectedWeek}
+              onSelectWeek={(wk) => setSelectedWeek(wk)}
+            />
+          </div>
+        )}
+
+        {/* Tab 2: Assignments Kanban */}
+        {activeTab === 'kanban' && (
+          <div className="space-y-6">
+            <AssignmentKanban
+              assignments={assignments}
+              onToggleComplete={handleToggleComplete}
+            />
+          </div>
+        )}
+
+        {/* Tab 3: AI Study Coach */}
+        {activeTab === 'socratic' && (
+          <div className="space-y-6">
+            <SocraticTutor
+              courses={courses}
+              activeCourseId={activeCourseId}
+              onSelectCourse={(id) => setActiveCourseId(id)}
+            />
+          </div>
+        )}
+
+        {/* Tab 4: Courses Registry with Edit & Personalization */}
+        {activeTab === 'courses' && (
+          <div className="bg-white rounded-3xl border border-[#E5E5EA] shadow-xs p-4 sm:p-7 space-y-5 sm:space-y-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+              <div>
+                <h3 className="text-base font-bold text-[#1D1D1F]">
+                  My Course Syllabi & Goals
+                </h3>
+                <p className="text-xs text-[#86868B]">
+                  Official syllabus schedules (locked) and your personal student targets & notes.
                 </p>
               </div>
-
-              <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
-                <div className="flex items-center justify-between text-[#86868B] mb-1">
-                  <span className="text-xs font-semibold">Assignments Due</span>
-                  <Calendar className="w-4 h-4" />
-                </div>
-                <div className="text-2xl font-black text-[#1D1D1F]">{assignments.length}</div>
-                <p className="text-[11px] text-[#30D158] font-bold mt-0.5">
-                  {completedCount} Completed ({Math.round((completedCount / (assignments.length || 1)) * 100)}%)
-                </p>
-              </div>
-
-              <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
-                <div className="flex items-center justify-between text-[#86868B] mb-1">
-                  <span className="text-xs font-semibold">Peak Crunch Weeks</span>
-                  <ShieldAlert className="w-4 h-4 text-[#FF3B30]" />
-                </div>
-                <div className="text-2xl font-black text-[#FF3B30]">{severeWeeksCount}</div>
-                <p className="text-[11px] text-[#86868B] mt-0.5 font-medium">
-                  Week {allWeeklyAlerts.find(a => a.level === 'severe')?.weekNumber || 14} Peak
-                </p>
-              </div>
-
-              <div className="bg-white p-4 rounded-2xl border border-[#E5E5EA] shadow-2xs">
-                <div className="flex items-center justify-between text-[#86868B] mb-1">
-                  <span className="text-xs font-semibold">Total Study Hours</span>
-                  <Clock className="w-4 h-4" />
-                </div>
-                <div className="text-2xl font-black text-[#1D1D1F]">{totalLoadHours}h</div>
-                <p className="text-[11px] text-[#86868B] mt-0.5 font-medium">
-                  ~{Math.round(totalLoadHours / 16)}h / study week
-                </p>
-              </div>
-            </section>
-
-            {/* Tab 1: Stress Radar (Dynamic 16 Weeks) */}
-            {activeTab === 'radar' && (
-              <div className="space-y-6">
-                <StressHeatmap
-                  alerts={allWeeklyAlerts}
-                  selectedWeek={selectedWeek}
-                  onSelectWeek={(wk) => setSelectedWeek(wk)}
-                />
-              </div>
-            )}
-
-            {/* Tab 2: Assignments Kanban */}
-            {activeTab === 'kanban' && (
-              <div className="space-y-6">
-                <AssignmentKanban
-                  assignments={assignments}
-                  onToggleComplete={handleToggleComplete}
-                />
-              </div>
-            )}
-
-            {/* Tab 3: AI Study Coach */}
-            {activeTab === 'socratic' && (
-              <div className="space-y-6">
-                <SocraticTutor
-                  courses={courses}
-                  activeCourseId={activeCourseId}
-                  onSelectCourse={(id) => setActiveCourseId(id)}
-                />
-              </div>
-            )}
-
-            {/* Tab 4: Courses Registry with Edit & Personalization */}
-            {activeTab === 'courses' && (
-              <div className="bg-white rounded-3xl border border-[#E5E5EA] shadow-xs p-6 sm:p-7 space-y-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-base font-bold text-[#1D1D1F]">
-                      My Course Syllabi & Goals
-                    </h3>
-                    <p className="text-xs text-[#86868B]">
-                      Official syllabus schedules (locked) and your personal student targets & notes.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsUploaderOpen(true)}
-                    className="px-4 py-2 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <PlusCircle className="w-4 h-4" />
-                    <span>Add Another Course</span>
-                  </button>
-                </div>
+              <button
+                type="button"
+                onClick={() => setIsUploaderOpen(true)}
+                className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>Add Another Course</span>
+              </button>
+            </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {courses.map((course) => {
