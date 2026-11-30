@@ -1,6 +1,7 @@
 # Devpost Submission — SyllabusSync
 **Competition:** SLAY HACKS (Student AI Hackathon — Dec 2026)  
 **Live Application URL:** [https://syllabussync-weld.vercel.app](https://syllabussync-weld.vercel.app)  
+**GitHub Repository:** [https://github.com/drwaledev/syllabussync](https://github.com/drwaledev/syllabussync)  
 **Project Thumbnail:** [thumbnail.jpg](file:///c:/Users/Akin/Documents/Unity/reddit/slayhack/thumbnail.jpg)  
 **Judges Guide:** [SyllabusSync_Judges_Guide.pdf](file:///c:/Users/Akin/Documents/Unity/reddit/slayhack/SyllabusSync_Judges_Guide.pdf)  
 
